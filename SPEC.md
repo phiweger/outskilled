@@ -293,6 +293,14 @@ Things not yet pinned down:
 - **Cross-skill references.** Skills currently refer to each other by
   name in prose ("see the `footnotes` skill"). A structured `relates_to`
   field could let manifests render edges between skills.
+- **Provenance / attribution.** Skills distilled from third-party
+  material need to record what they were derived from — both to
+  credit it and so a reader can go upstream from a claim. Today that
+  lives in prose beside the bundle (see
+  `examples/distilled_skills/SOURCES.md`) or in the `metadata`
+  extension bag. Should `source` be first-class, and if so, is it a
+  free string or a structured citation? Unclear whether hosts would
+  surface it in the manifest or only on load.
 
 ---
 

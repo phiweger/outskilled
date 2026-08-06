@@ -129,11 +129,15 @@ What `attach_skills` adds (each independently togglable):
 `Agent` raises `SkillError`. Build a new `Agent` if you need a
 different skill set.
 
-### Try it
+## Examples
 
-A self-contained demo lives under `examples/agent_demo/` — four
-skills across three nesting depths, an offline plumbing check, and a
-real routing eval against Claude Sonnet 4.6.
+Two self-contained bundles under `examples/`. The first shows the
+mechanism; the second shows where skill content comes from.
+
+### `agent_demo` — the plumbing
+
+Four skills across three nesting depths, an offline plumbing check,
+and a real routing eval against Claude Sonnet 4.6.
 
 ```bash
 pip install -e ".[pydantic-ai]"
@@ -149,6 +153,28 @@ python examples/agent_demo/run_live.py
 
 See `examples/agent_demo/README.md` for the two-script split and what
 each one does / doesn't prove.
+
+### `distilled_skills` — provenance
+
+Six skills for building agent-drivable Python DSLs, read out of
+~1,300 pages of published literature. The point is the constraint:
+the source books are third-party material the repo may **reference
+but not contain**, so the bundle ships a chapter-to-file mapping, the
+prompts that produced it, and an explicit account of what was not
+copied.
+
+It is also the repo's worked example of Level 3 — every skill keeps
+its supporting material under `references/` (SPEC §1.2), so
+`dsl-implement` has a 67-line body and 740 lines of reference that
+load only on demand.
+
+```bash
+python -c "from outskilled import SkillRegistry; \
+  print(SkillRegistry.from_config('examples/distilled_skills/skills/skills.yaml').manifest_xml())"
+```
+
+See `examples/distilled_skills/README.md`, and `SOURCES.md` /
+`DERIVATION.md` alongside it for the derivation method.
 
 ## Install
 
@@ -183,7 +209,8 @@ outskilled/
 │   ├── registry.py     # discovery + composition
 │   └── pydanticai.py   # optional pydantic-ai adapter
 ├── examples/
-│   └── agent_demo/     # end-to-end demo + offline & live runners
+│   ├── agent_demo/         # end-to-end demo + offline & live runners
+│   └── distilled_skills/   # skills derived from referenced-only sources
 ├── tests/
 └── .github/workflows/
     └── publish.yml     # PyPI publish on Release

@@ -1,0 +1,74 @@
+# Machine-readable companion to SOURCES.md.
+#
+# This is documentation, not a build input. Nothing reads it at
+# runtime and no script fetches from it — it exists so the provenance
+# of each skill is greppable. `kind: book` entries are NOT in this
+# repo and never will be; obtain them from `url` yourself.
+
+sources:
+  - id: dsl-engineering
+    kind: book
+    title: DSL Engineering — Designing, Implementing and Using Domain-Specific Languages
+    author: Markus Voelter
+    year: 2013
+    pages: 558
+    url: http://dslbook.org
+    vendored: false
+    used_by: [dsl-design]
+    notes: >
+      Design dimensions (ch 4), behavioural paradigms (ch 5),
+      modularisation (ch 16). Companion slide decks (308 pp design,
+      210 pp implementation) used as supplementary material.
+
+  - id: htuaa
+    kind: book
+    title: How to Understand Almost Anything — A Practitioner's Guide to Domain Analysis
+    author: Markus Voelter
+    edition: v2
+    year: 2024
+    pages: 230
+    url: http://voelter.de/HTUAA
+    vendored: false
+    used_by: [dsl-analyze, dsl-design]
+    notes: >
+      Chapters 2-4 (Collecting / Thinking / Validating) shape
+      dsl-analyze. Chapter 6 (Abstracting) is the pattern catalogue
+      behind dsl-design/references/patterns.md.
+
+  - id: ms-agents-dsl
+    kind: web
+    title: AI Coding Agents & Domain-Specific Languages
+    publisher: Microsoft
+    year: 2025
+    url: https://devblogs.microsoft.com/all-things-azure/ai-coding-agents-domain-specific-languages/
+    used_by: [dsl, dsl-validate]
+
+  - id: claude-skills-docs
+    kind: web
+    title: Extend Claude with skills
+    url: https://code.claude.com/docs/en/skills
+    used_by: [dsl, dsl-analyze, dsl-design, dsl-implement, dsl-validate, dsl-shift-planning]
+
+  - id: skill-best-practices
+    kind: web
+    title: Skill authoring best practices
+    url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+    used_by: [dsl, dsl-analyze, dsl-design, dsl-implement, dsl-validate, dsl-shift-planning]
+
+  - id: skills-best-practices-community
+    kind: web
+    title: mgechev/skills-best-practices
+    url: https://github.com/mgechev/skills-best-practices
+    used_by: [dsl]
+
+  - id: agent-skills-standard
+    kind: web
+    title: Agent Skills open standard
+    url: https://agentskills.io
+    used_by: [dsl]
+
+  - id: or-tools
+    kind: web
+    title: Google OR-Tools
+    url: https://github.com/google/or-tools
+    used_by: [dsl-shift-planning]
