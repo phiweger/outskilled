@@ -153,7 +153,8 @@ each one does / doesn't prove.
 ## Install
 
 ```bash
-pip install -e .
+pip install outskilled
+pip install "outskilled[pydantic-ai]"   # optional adapter
 ```
 
 Python 3.12+. One runtime dep: `PyYAML`.
