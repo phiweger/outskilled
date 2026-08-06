@@ -2,14 +2,16 @@
 
 This directory holds six skills for building Python DSLs that LLM
 agents can drive. They were produced by working through the standard
-literature on DSL engineering and domain analysis — about 1,300 pages
-across two books — and writing down an operational understanding of
-it in a form an agent can load on demand.
+literature on DSL engineering and domain analysis — two books and
+their companion slide decks, about 1,300 pages in all — and writing
+down an operational understanding of it in a form an agent can load
+on demand.
 
-The books are not in this repository and will not be. They are their
-authors' work, published from their own sites. What a public repo can
-do is name them exactly, record which chapter shaped which file, and
-send you upstream. That constraint is the reason this example exists.
+The books are not in this repository and will not be. They are not
+ours to redistribute — they are published from their author's own
+sites. What a public repo can do is name them exactly, record which
+chapter shaped which file, and send you upstream. That constraint is
+the reason this example exists.
 
 ## The constraint is the useful part
 
@@ -17,7 +19,7 @@ Not being able to paste the source in is a feature. It rules out the
 failure mode where you ship a compressed copy of someone's book and
 call it a skill. You have to have understood the material well enough
 to write it in your own terms, for your own substrate — here Python
-and Pydantic, which none of the source material discusses.
+and Pydantic, while the sources work in language workbenches.
 
 It also forces provenance to be explicit. `SOURCES.md` maps chapter
 to file; the skill bodies cite inline. If you cannot say which

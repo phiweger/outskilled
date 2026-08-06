@@ -44,10 +44,13 @@ reg.resolve_resource("dsl-design", "references/patterns.md")  # Level 3: on dema
 ```
 
 **A skill tree with routing.** `dsl` is an entry point whose job is
-to hand off; the four phase skills auto-load on their own
-descriptions as a conversation moves between phases. Worth reading
-the six `<description>` fields in the manifest together — they are
-written to be mutually exclusive, which is what makes routing work.
+to hand off; the four phase skills are meant to be picked up as a
+conversation moves between phases. Worth reading the six
+`<description>` fields in the manifest together — they are written to
+be mutually exclusive, which is what makes routing work. (Under
+`outskilled` the model reaches them by calling `load_skill`; the
+bodies also say "skill: dsl-design" in prose, which is what hosts
+that auto-activate on descriptions key off.)
 
 **Provenance that survives review.** `SOURCES.md` maps source chapter
 to skill file and states plainly what was not copied. The book PDFs

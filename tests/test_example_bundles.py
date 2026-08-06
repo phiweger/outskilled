@@ -74,7 +74,10 @@ def test_relative_links_resolve(config: Path) -> None:
                 candidate = (rel.parent / target).as_posix()
                 try:
                     registry.resolve_resource(skill.name, candidate)
-                except Exception as exc:  # noqa: BLE001 - report, don't mask
+                except Exception as exc:
+                    # Deliberately broad: collect every failure so the
+                    # assertion reports all dangling links at once
+                    # rather than dying on the first one.
                     broken.append(
                         f"{skill.name}/{rel} -> {target} ({type(exc).__name__})"
                     )

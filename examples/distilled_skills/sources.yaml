@@ -29,11 +29,12 @@ sources:
     pages: 230
     url: http://voelter.de/HTUAA
     vendored: false
-    used_by: [dsl-analyze, dsl-design]
+    used_by: [dsl-analyze, dsl-design, dsl-implement]
     notes: >
       Chapters 2-4 (Collecting / Thinking / Validating) shape
       dsl-analyze. Chapter 6 (Abstracting) is the pattern catalogue
-      behind dsl-design/references/patterns.md.
+      behind dsl-design/references/patterns.md, and supplies two
+      points in dsl-implement (context objects, optionality).
 
   - id: ms-agents-dsl
     kind: web

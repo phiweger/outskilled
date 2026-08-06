@@ -71,11 +71,16 @@ reader can go upstream from any claim.
 | HTUAA | 3 — Thinking | `dsl-analyze/references/thinking.md` |
 | HTUAA | 4 — Validating | `dsl-analyze/references/validating.md` |
 | HTUAA | 6 — Abstracting | `dsl-design/references/patterns.md` |
+| HTUAA | 6 — Abstracting | `dsl-implement/references/pydantic-types.md` (context objects) |
+| HTUAA | 6 — Abstracting | `dsl-implement/references/anti-patterns.md` (optionality) |
 | DSL Engineering | 4 — Design dimensions | `dsl-design/references/dimensions.md` |
 | DSL Engineering | 5 — Paradigms | `dsl-design/references/paradigms.md` |
-| DSL Engineering | 16 — Modularisation | `dsl-design/SKILL.md` |
+| DSL Engineering | 16 — Modularisation | `dsl-design/references/patterns.md` |
 | Microsoft (2025) | — | `dsl/SKILL.md`, `dsl-validate/SKILL.md` |
 
-`dsl-implement/` and `dsl-shift-planning/` are not derived from the
-books. They are our own Python and or-tools practice, written to give
-the analysis and design phases somewhere to land.
+`dsl-implement/` borrows two specific points from the books — the
+context-object pattern and the observation about optional types going
+unused — and is otherwise our own Python practice.
+`dsl-shift-planning/` and `dsl-validate/` are not derived from the
+books at all; they are our own or-tools and iteration practice,
+written to give the analysis and design phases somewhere to land.
