@@ -32,6 +32,7 @@ from outskilled.validator import (
     validate_always_load,
     validate_compatibility,
     validate_description,
+    validate_disable_model_invocation,
     validate_frontmatter_keys,
     validate_license,
     validate_metadata,
@@ -146,6 +147,9 @@ class SkillRegistry:
         description = validate_description(fm.get("description"), skill_dir)
         when_to_use = validate_when_to_use(fm.get("when_to_use"), skill_dir)
         always_load = validate_always_load(fm.get("always_load"), skill_dir)
+        disable_model_invocation = validate_disable_model_invocation(
+            fm.get("disable-model-invocation"), skill_dir
+        )
         license_value = validate_license(fm.get("license"), skill_dir)
         compatibility = validate_compatibility(fm.get("compatibility"), skill_dir)
         allowed_tools = validate_allowed_tools(fm.get("allowed-tools"), skill_dir)
@@ -158,6 +162,7 @@ class SkillRegistry:
             category_path=category_path,
             when_to_use=when_to_use,
             always_load=always_load,
+            disable_model_invocation=disable_model_invocation,
             license=license_value,
             compatibility=compatibility,
             allowed_tools=allowed_tools,

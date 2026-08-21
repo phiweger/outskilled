@@ -1,4 +1,4 @@
-# Agent Skill Spec (v0.2)
+# Agent Skill Spec (v0.3)
 
 A skill is a folder containing a `SKILL.md` file that teaches an agent
 how to handle a specific class of task. Skills are loaded on demand
@@ -103,6 +103,7 @@ SHOULD warn.
 | `compatibility` | string | Free-form host/runtime compatibility note, e.g. `"requires python>=3.12; needs poppler"`. ≤500 chars. |
 | `allowed-tools` | list[string] | Tool name patterns the skill expects the host to expose. Hosts MAY validate. |
 | `metadata` | dict[string, string] | Host-specific extension bag. Keys/values are strings. |
+| `disable-model-invocation` | bool | If `true`, the skill is **user-invoked**: a host with a human user SHOULD offer it only when the human names it, and keep it out of the model-facing manifest. Hosts with no human user (agent runtimes) have nothing to reserve it for and MAY ignore it. Default `false`. See §3.8. |
 
 ### 2.3 Unknown frontmatter keys
 
@@ -180,6 +181,27 @@ the body alongside the manifest. The field is opt-in because most
 skills are tasks (Level 2 — load on activation) rather than standing
 reference content (Level 1 inlining).
 
+### 3.8 disable-model-invocation
+
+- MUST be a bool if present. Defaults to `false`.
+- `true` marks the skill **user-invoked**. In a host where a human
+  drives the session (a coding CLI with slash commands), that host
+  SHOULD keep the skill out of the model-facing manifest and activate
+  it only when the human names it. Use it for skills whose natural
+  trigger phrase is too common to be safe, or that are too expensive to
+  fire unprompted.
+- The distinction is meaningless where there is no human to reserve the
+  skill for. An agent runtime, where the model is the only caller, MAY
+  ignore the field entirely; a skill nobody but the model can invoke is
+  otherwise a skill nobody can invoke.
+- Hosts MUST NOT reject a skill for carrying the field. Its value is
+  host-specific, but a bundle is shared across hosts, and a loader that
+  refuses a key another host needs makes the bundle unshareable. Parse
+  it, expose it, and let each host decide.
+- The `description` of a user-invoked skill is read by a *person*
+  browsing commands rather than by a model matching triggers, so
+  trigger-phrase prose in it has no effect on activation there.
+
 ---
 
 ## 4. Manifest format
@@ -242,7 +264,9 @@ documentation):
 - **Level 1 — Metadata, always loaded.** `name` + `description` +
   `when_to_use` from every installed skill go into the system prompt
   at startup via the manifest. ~100–200 tokens per skill. Skills with
-  `always_load: true` (§2.2) also have their bodies inlined here.
+  `always_load: true` (§2.2) also have their bodies inlined here. A
+  host with a human user also filters out `disable-model-invocation`
+  skills here (§3.8).
 - **Level 2 — Body, loaded on activation.** When the agent decides a
   skill applies, the host loads `SKILL.md`'s body into the context.
   Typically <5,000 tokens.
@@ -261,9 +285,9 @@ leave it to the body's instructions).
 
 Spec version is in the document title (`v0.2`). Bumping the spec:
 
-- **Patch** (`v0.2.0` → `v0.2.1`) — wording clarifications, no
+- **Patch** (`v0.3.0` → `v0.3.1`) — wording clarifications, no
   behavioural change.
-- **Minor** (`v0.2` → `v0.3`) — new optional field, new manifest
+- **Minor** (`v0.3` → `v0.4`) — new optional field, new manifest
   variant, additional validation rule that does not invalidate
   conforming skills.
 - **Major** (`v0.x` → `v1.0`) — breaking change to required fields
@@ -321,4 +345,5 @@ A host implementation is **conforming** if:
 - [ ] Discovery walks arbitrary nesting and finds every `SKILL.md`.
 - [ ] Validation failures crash startup loudly.
 - [ ] Manifest is sorted and properly escaped.
+- [ ] A skill is not rejected for carrying `disable-model-invocation` (§3.8).
 - [ ] Path traversal is rejected before resolving a name to disk.

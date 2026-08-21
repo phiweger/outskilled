@@ -14,6 +14,7 @@ from outskilled.validator import (
     MAX_WHEN_TO_USE_LENGTH,
     validate_allowed_tools,
     validate_always_load,
+    validate_disable_model_invocation,
     validate_compatibility,
     validate_description,
     validate_frontmatter_keys,
@@ -213,3 +214,27 @@ def test_path_component_rejects_traversal(bad: str) -> None:
 
 def test_path_component_allows_kebab_name() -> None:
     validate_path_component("flowchart-to-mermaid")
+
+
+# --- §3.8 disable-model-invocation --------------------------------------------
+
+
+def test_disable_model_invocation_defaults_false_when_absent(tmp_path: Path) -> None:
+    assert validate_disable_model_invocation(None, tmp_path) is False
+
+
+def test_disable_model_invocation_accepts_bools(tmp_path: Path) -> None:
+    assert validate_disable_model_invocation(True, tmp_path) is True
+    assert validate_disable_model_invocation(False, tmp_path) is False
+
+
+def test_disable_model_invocation_rejects_non_bool(tmp_path: Path) -> None:
+    with pytest.raises(SkillValidationError, match="must be a bool"):
+        validate_disable_model_invocation("true", tmp_path)
+
+
+def test_disable_model_invocation_is_an_allowed_key(tmp_path: Path) -> None:
+    # Regression: it used to be rejected as unknown, which meant any
+    # bundle carrying the Claude Code / Cursor key failed to load.
+    validate_frontmatter_keys({"disable-model-invocation": True}, tmp_path)
+

@@ -25,6 +25,10 @@ class Skill:
         when_to_use: Optional trigger-phrase prose (§3.6).
         always_load: If True, hosts inline the body into the system
             prompt at startup (§3.7).
+        disable_model_invocation: Frontmatter `disable-model-invocation`,
+            parsed and carried through for hosts that have a human user
+            to reserve the skill for. This library does not act on it
+            (§3.8).
         license: Optional SPDX-ish licence string.
         compatibility: Optional free-form compatibility note (≤500 chars).
         allowed_tools: Optional list of tool name patterns the skill needs.
@@ -38,6 +42,7 @@ class Skill:
     category_path: str = ""
     when_to_use: str | None = None
     always_load: bool = False
+    disable_model_invocation: bool = False
     license: str | None = None
     compatibility: str | None = None
     allowed_tools: tuple[str, ...] = ()

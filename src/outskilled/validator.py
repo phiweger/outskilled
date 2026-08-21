@@ -25,6 +25,7 @@ ALLOWED_FRONTMATTER_KEYS = frozenset(
         "compatibility",
         "allowed-tools",
         "metadata",
+        "disable-model-invocation",
     }
 )
 
@@ -123,6 +124,23 @@ def validate_always_load(value: object, skill_dir: Path) -> bool:
     if not isinstance(value, bool):
         raise SkillValidationError(
             f"Skill at {skill_dir}: `always_load` must be a bool, got {type(value).__name__}"
+        )
+    return value
+
+
+def validate_disable_model_invocation(value: object, skill_dir: Path) -> bool:
+    """SPEC §3.8. Defaults to False when absent or None.
+
+    Type-checked and carried through, not acted on: whether a skill is
+    reserved for a human is a question only a host with a human can
+    answer, and this library has none.
+    """
+    if value is None:
+        return False
+    if not isinstance(value, bool):
+        raise SkillValidationError(
+            f"Skill at {skill_dir}: `disable-model-invocation` must be a bool, "
+            f"got {type(value).__name__}"
         )
     return value
 

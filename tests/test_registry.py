@@ -441,3 +441,44 @@ def test_missing_frontmatter_block_produces_clear_error(tmp_path: Path) -> None:
 
     with pytest.raises(SkillParseError, match="must begin with"):
         SkillRegistry([tmp_path])
+
+
+# --- §3.8 disable-model-invocation --------------------------------------------
+
+
+def test_user_invoked_skill_loads_and_carries_the_flag(tmp_path: Path) -> None:
+    _write(tmp_path, "archie", "name: archie\ndescription: d\ndisable-model-invocation: true")
+    assert SkillRegistry([tmp_path]).get("archie").disable_model_invocation is True
+
+
+def test_disable_model_invocation_defaults_false(tmp_path: Path) -> None:
+    _write(tmp_path, "plain", "name: plain\ndescription: d")
+    assert SkillRegistry([tmp_path]).get("plain").disable_model_invocation is False
+
+
+def test_disable_model_invocation_does_not_change_the_manifest(tmp_path: Path) -> None:
+    """The field is host-specific, and this host has no human user.
+
+    A skill only the model can reach is, here, a skill nobody can reach,
+    so filtering it out would make it unloadable rather than reserved.
+    Hosts that do have a human filter it themselves.
+    """
+    _write(tmp_path, "seen", "name: seen\ndescription: visible")
+    _write(tmp_path, "flagged", "name: flagged\ndescription: d\ndisable-model-invocation: true")
+    reg = SkillRegistry([tmp_path])
+    assert "flagged" in reg.manifest_xml()
+    assert "flagged" in reg.manifest_markdown()
+    assert "body" in reg.load("flagged")
+
+
+def test_always_load_and_disable_model_invocation_coexist(tmp_path: Path) -> None:
+    # Contradictory only where a human exists to reserve the skill for.
+    # This host does not arbitrate; it loads both fields and moves on.
+    _write(
+        tmp_path,
+        "both",
+        "name: both\ndescription: d\nalways_load: true\ndisable-model-invocation: true",
+    )
+    skill = SkillRegistry([tmp_path]).get("both")
+    assert skill.always_load is True
+    assert skill.disable_model_invocation is True
